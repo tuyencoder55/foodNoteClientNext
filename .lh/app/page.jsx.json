@@ -1,0 +1,18 @@
+{
+    "sourceFile": "app/page.jsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1761561452166,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1761561452166,
+            "name": "Commit-0",
+            "content": "\"use client\";\r\nimport { useEffect, useState } from \"react\";\r\nimport axios from \"axios\";\r\nimport RestaurantCard from \"../components/RestaurantCard\";\r\nimport Link from \"next/link\";\r\n\r\nconst API = process.env.NEXT_PUBLIC_API_URL + \"/api/restaurants\";\r\n\r\nexport default function Home() {\r\n  const [restaurants, setRestaurants] = useState([]);\r\n\r\n  useEffect(() => {\r\n    axios\r\n      .get(API)\r\n      .then((res) => setRestaurants(res.data))\r\n      .catch((err) => console.error(\"Lỗi load danh sách:\", err));\r\n  }, []);\r\n\r\n  return (\r\n    <div className=\"p-5\">\r\n      <h1 className=\"text-2xl font-bold mb-4\">Danh sách quán ăn 🍴</h1>\r\n\r\n      <Link\r\n        href=\"/add\"\r\n        className=\"inline-block bg-green-500 text-white px-3 py-2 rounded mb-3\"\r\n      >\r\n        ➕ Thêm quán mới\r\n      </Link>\r\n\r\n      <div className=\"grid gap-4\">\r\n        {restaurants.map((r) => (\r\n          <RestaurantCard key={r._id} data={r} />\r\n        ))}\r\n      </div>\r\n    </div>\r\n  );\r\n}\r\n"
+        }
+    ]
+}

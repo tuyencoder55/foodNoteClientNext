@@ -1,0 +1,18 @@
+{
+    "sourceFile": "app/add/page.jsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1761561461281,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1761561461281,
+            "name": "Commit-0",
+            "content": "\"use client\";\r\nimport { useState } from \"react\";\r\nimport axios from \"axios\";\r\nimport { useRouter } from \"next/navigation\";\r\n\r\nconst API = process.env.NEXT_PUBLIC_API_URL + \"/api/restaurants\";\r\n\r\nexport default function AddRestaurant() {\r\n  const [form, setForm] = useState({\r\n    name: \"\",\r\n    address: \"\",\r\n    mapUrl: \"\",\r\n    rating: \"Ổn áp\",\r\n    note: \"\",\r\n  });\r\n  const [menuImage, setMenuImage] = useState(null);\r\n  const router = useRouter();\r\n\r\n  const handleChange = (e) =>\r\n    setForm({ ...form, [e.target.name]: e.target.value });\r\n\r\n  const handleSubmit = async (e) => {\r\n    e.preventDefault();\r\n    const formData = new FormData();\r\n    for (const key in form) formData.append(key, form[key]);\r\n    if (menuImage) formData.append(\"menuImage\", menuImage);\r\n\r\n    await axios.post(API, formData, {\r\n      headers: { \"Content-Type\": \"multipart/form-data\" },\r\n    });\r\n\r\n    router.push(\"/\");\r\n  };\r\n\r\n  return (\r\n    <form onSubmit={handleSubmit} className=\"flex flex-col gap-3 p-5\">\r\n      <input\r\n        name=\"name\"\r\n        placeholder=\"Tên quán ăn\"\r\n        className=\"border p-2 rounded\"\r\n        onChange={handleChange}\r\n        required\r\n      />\r\n      <input\r\n        name=\"address\"\r\n        placeholder=\"Địa chỉ\"\r\n        className=\"border p-2 rounded\"\r\n        onChange={handleChange}\r\n        required\r\n      />\r\n      <input\r\n        name=\"mapUrl\"\r\n        placeholder=\"Link Google Map\"\r\n        className=\"border p-2 rounded\"\r\n        onChange={handleChange}\r\n        required\r\n      />\r\n      <select\r\n        name=\"rating\"\r\n        className=\"border p-2 rounded\"\r\n        onChange={handleChange}\r\n      >\r\n        <option>Ăn ngon</option>\r\n        <option>Ổn áp</option>\r\n        <option>Tạm được</option>\r\n        <option>Không ngon</option>\r\n      </select>\r\n      <textarea\r\n        name=\"note\"\r\n        placeholder=\"Ghi chú\"\r\n        className=\"border p-2 rounded\"\r\n        onChange={handleChange}\r\n      />\r\n      <input\r\n        type=\"file\"\r\n        onChange={(e) => setMenuImage(e.target.files[0])}\r\n        accept=\"image/*\"\r\n      />\r\n      <button className=\"bg-orange-500 text-white p-2 rounded\">Lưu</button>\r\n    </form>\r\n  );\r\n}\r\n"
+        }
+    ]
+}
